@@ -1,55 +1,33 @@
-import React from "react";
-import useFetch from "./hooks/useFetch";
 import "./App.css";
+import useFetch from "./hooks/useFetch";
 
-export default function App() {
+function App() {
   const { data, loading, error } = useFetch(
     "https://api.escuelajs.co/api/v1/products"
   );
 
   return (
-    <div className="app-container">
-      <header className="header">
-        <h1>Products Gallery</h1>
-        <p>Custom Hook: useFetch</p>
-      </header>
+    <div className="App">
+      <h1>Products Gallery</h1>
+      <p>Custom Hook: useFetch</p>
 
-      {loading && (
-        <div className="loading">
-          <div className="spinner" />
-          <p>Loading products...</p>
-        </div>
-      )}
+      {loading && <h2>Loading products...</h2>}
 
-      {error && !loading && (
-        <div className="error">
-          <h3>Something went wrong</h3>
-          <p>{error}</p>
-        </div>
-      )}
+      {error && <h2>{error}</h2>}
 
-      {!loading && !error && Array.isArray(data) && (
-        <div className="grid">
-          {data.slice(0, 12).map((product) => (
-            <div key={product.id} className="card">
-              <img
-                className="image"
-                src={product?.images?.[0]}
-                alt={product?.title}
-                onError={(e) => {
-                  e.currentTarget.src =
-                    "https://via.placeholder.com/400x300?text=No+Image";
-                }}
-              />
-              <div className="content">
-                <h3 className="title">{product.title}</h3>
-                <p className="price">${product.price}</p>
-                <p className="category">{product?.category?.name}</p>
-              </div>
+      <div className="products">
+        {!loading &&
+          !error &&
+          data.slice(0, 8).map((item) => (
+            <div className="card" key={item.id}>
+              <img src={item.images[0]} alt={item.title} />
+              <h3>{item.title}</h3>
+              <p>Price: ${item.price}</p>
             </div>
           ))}
-        </div>
-      )}
+      </div>
     </div>
   );
 }
+
+export default App;
